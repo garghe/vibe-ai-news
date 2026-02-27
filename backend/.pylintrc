@@ -1,0 +1,16 @@
+[MAIN]
+py-version = 3.11
+load-plugins = pylint.extensions.docparams
+
+[FORMAT]
+max-line-length = 88
+
+[MESSAGES CONTROL]
+disable =
+    missing-module-docstring,
+    too-few-public-methods,
+    import-error,
+    C0114
+
+[DESIGN]
+max-args = 8

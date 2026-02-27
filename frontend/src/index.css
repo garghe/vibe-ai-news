@@ -1,0 +1,344 @@
+/* ================================================================== */
+/* Global reset & base                                                 */
+/* ================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1a1a2e;
+  --color-text-secondary: #555;
+  --color-accent: #3366ff;
+  --color-border: #e0e0e0;
+  --color-error-bg: #fff0f0;
+  --color-error-text: #cc0000;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.1);
+  --transition: 0.2s ease;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* ================================================================== */
+/* App layout                                                          */
+/* ================================================================== */
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* ================================================================== */
+/* Controls bar (topic selector + search)                              */
+/* ================================================================== */
+
+.app-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ================================================================== */
+/* Topic selector                                                      */
+/* ================================================================== */
+
+.topic-selector {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.topic-selector:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ================================================================== */
+/* Search box                                                          */
+/* ================================================================== */
+
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-box__input {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.search-box__input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.15);
+}
+
+.search-box__btn,
+.search-box__clear {
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.search-box__btn {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.search-box__btn:hover,
+.search-box__btn:focus-visible {
+  background: #254edb;
+}
+
+.search-box__clear {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.search-box__clear:hover,
+.search-box__clear:focus-visible {
+  background: #ccc;
+}
+
+/* ================================================================== */
+/* News grid                                                           */
+/* ================================================================== */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ================================================================== */
+/* Tile                                                                */
+/* ================================================================== */
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+  cursor: pointer;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tile__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.tile__summary {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  margin-bottom: 0.75rem;
+}
+
+.tile__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.6rem;
+}
+
+.tile__source {
+  font-weight: 500;
+}
+
+/* ================================================================== */
+/* Tile – search result variant (green tint)                           */
+/* ================================================================== */
+
+.tile--search {
+  background: #f0f9f1;
+  border-color: #b8dfba;
+}
+
+.tile--search:hover,
+.tile--search:focus-visible {
+  box-shadow: 0 6px 20px rgba(46, 139, 87, 0.12);
+}
+
+.tile--search .tile__meta {
+  border-top-color: #b8dfba;
+}
+
+/* ================================================================== */
+/* Skeleton loading                                                    */
+/* ================================================================== */
+
+.tile--skeleton {
+  pointer-events: none;
+}
+
+.skeleton-line {
+  height: 0.85rem;
+  background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-line--title {
+  height: 1.1rem;
+  width: 80%;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-line--short {
+  width: 50%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ================================================================== */
+/* Error banner                                                        */
+/* ================================================================== */
+
+.error-banner {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid var(--color-error-text);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.error-banner p {
+  margin-bottom: 0.75rem;
+}
+
+.retry-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.retry-btn:hover,
+.retry-btn:focus-visible {
+  background: #254edb;
+}
+
+/* ================================================================== */
+/* Empty state                                                         */
+/* ================================================================== */
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 3rem 1rem;
+  font-size: 1.05rem;
+}
+
+/* ================================================================== */
+/* Responsive                                                          */
+/* ================================================================== */
+
+@media (max-width: 640px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+}
